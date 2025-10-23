@@ -1,6 +1,6 @@
 # djjp: django-async-job-pipelines
 
-## The wait for a simples job queue is over!
+## The wait for a simples job queue is over
 
 - No extra dependencies: use your existing db or sqlite
 - Create background jobs (async or regular) from any number of processes
@@ -20,3 +20,8 @@
 - Terminal UI for job monitoring
 
 To track progress on features checkout the [Kanban board](https://github.com/orgs/sadeh-congnition/projects/2/views/1).
+
+[Installation docs](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation)
+
+[Usage docs](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/usage)
+
