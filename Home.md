@@ -19,7 +19,7 @@
 - Terminal UI for job monitoring
 
 > [!NOTE]
-> Progress on features is track on the [Kanban board](https://github.com/orgs/sadeh-congnition/projects/2/views/1).
+> Progress on features is tracked on the [Kanban board](https://github.com/orgs/sadeh-congnition/projects/2/views/1).
 
 > [!NOTE]
 > [Installation docs](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation)
