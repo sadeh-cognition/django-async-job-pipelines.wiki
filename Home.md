@@ -18,11 +18,11 @@
 - Remove djclick package dependency
 - Terminal UI for job monitoring
 
-[!NOTE]
-Progress on features is track on the [Kanban board](https://github.com/orgs/sadeh-congnition/projects/2/views/1).
+> [!NOTE]
+> Progress on features is track on the [Kanban board](https://github.com/orgs/sadeh-congnition/projects/2/views/1).
 
-[!NOTE]
-[Installation docs](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation)
+> [!NOTE]
+> [Installation docs](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation)
 
-[!NOTE]
-[Usage docs](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/usage)
+> [!NOTE]
+> [Usage docs](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/usage)

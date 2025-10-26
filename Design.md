@@ -1,6 +1,8 @@
 # Design Goals
 
-- Minimal dependencies, preferably only `django`
-- Convention over configuration: `django` exemplifies this nicely
-- Use `django`'s way of doing things wherever possible to reduce learning curve for new users
-- The simplest jobs queue to setup, integrate with, run, and maintain
+> [!IMPORTANT]
+>
+> - Minimal dependencies, preferably only `django`
+> - Convention over configuration: `django` exemplifies this nicely
+> - Use `django`'s way of doing things wherever possible to reduce learning curve for new users
+> - The simplest jobs queue to setup, integrate with, run, and maintain
