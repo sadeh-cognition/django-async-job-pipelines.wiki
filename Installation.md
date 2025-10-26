@@ -6,7 +6,7 @@
 pip install https://github.com/sadeh-congnition/django-async-job-pipelines.git
 ```
 
-`pypi` package coming soon...
+`pypi` package is coming soon after a couple of important features are implemented.
 
 ## Setup
 
