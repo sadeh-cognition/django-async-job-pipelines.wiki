@@ -5,7 +5,7 @@
 ```python
 from django_async_job_pipelines.jobs import job
 
-@job(name="do-something")
+@job(name="do-something", timeout=10)
 def job1(a, b):
     """
     function implementation
@@ -21,12 +21,23 @@ job1.run_later("a", b="b")  # Run job in background
 > `job1.run_later` queues the job to be run in the background.
 
 Jobs functions are identified by their `name` which you pass to the `job` decorator.
+`timeout` is in seconds and must be provided, too.
+
 You an change the implementation of the `job1` function even after you've pushed jobs to the queue.
 Or, you can even move the job to another module.
 When the consumer runs it'll use the new implementation.
 
 > [!WARNING]
 > If you change the function signature after it's been queued the job will fail.
+
+### Why timeout
+
+`timeout` is crucial in handling background jobs.
+What if a job gets stuck for some reason?
+A well-designed background job should take care of this issue.
+
+You are forced to think about how much time your job should reasonably take.
+If it doesn't finish by this time, a default scheduled job will put it back in the queue to be processed again.
 
 ## Run the Consumer
 
