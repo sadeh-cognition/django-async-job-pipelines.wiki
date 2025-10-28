@@ -115,7 +115,7 @@ j6 = step4.add_job(funcs)
 
 ## Scheduled Jobs
 
-This app comes with a scheduler out of the box. It runs every [`scheduler_interval`](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation#configure) seconds.
+The job consumer comes with a scheduler out of the box. It runs every [`scheduler_interval`](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation#configure) seconds.
 
 It checks if there are any scheduled jobs which should run.
 
@@ -127,6 +127,52 @@ The best place to do this is in the [management command](https://github.com/sade
 > [!CAUTION]
 > Scheduled job functions must not take any args or keyword args in their signature.
 
+To create scheduled jobs:
+
+```python
+# jobs.py
+from django_async_job_pipelines.jobs import job
+
+@job(name="name22", timeout=10)
+def func(a, b):
+    """
+    function implementation
+    """
+    print("In func")
+    print(a, b)
+
+# `django` management command module
+from django.core.management.base import BaseCommand
+from django.core.management import call_command
+
+from django_async_job_pipelines.scheduler import Scheduler, Every
+from myproject.jobs import func
+
+class Command(BaseCommand):
+    def handle(self, *args, **options):
+        with Scheduler() as sched:
+            sched.add(name="sched1", job=func, interval=Every().seconds(1))
+            sched.add(name="sched2", job=func, interval=Every().seconds(10))
+        call_command("start_consumer")
+```
+
+> [!NOTE]
+> The `Every` object currently only supports `seconds`.
+
+The above code shows how to properly define your scheduled jobs.
+Any jobs previously defined which are not in this code will be removed.
+Scheduled jobs are defined by their name. It must be unique just like `job` names.
+
+> [!TIP]
+> You can change how often a scheduled job runs or what job it runs by keeping its name the same.
+
+#### How it Works
+
+When you start a consumer there's a thread running every [`scheduler_interval`](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation#configure) seconds which runs the jobs by their `interval`. For more info see the [deep dive]().
+
+> [!IMPORTANT]
+> Scheduled jobs are not blocked by jobs in the queue. They run when their time is up during the scheduler run.
+
 ### Default Scheduled Jobs
 
 In order to keep the job queue healthy the following scheduled jobs run by default:
@@ -134,7 +180,7 @@ In order to keep the job queue healthy the following scheduled jobs run by defau
 - Old jobs removal
 - Resetting stuck jobs
 
-Learn more [here].
+Learn more [here](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Default-Background-Jobs#default-background-jobs).
 
 ## Admin Page
 
