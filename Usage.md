@@ -58,7 +58,7 @@ python manage.py run_consumer
 
 ## Pipelines or Chain of Jobs
 
-To create a series of jobs to be run in order sequentially use steps.
+Use steps to create a series of jobs to be run in order sequentially.
 Each `Step` can have one or more jobs.
 
 ```python
@@ -114,7 +114,7 @@ All scheduled jobs are defined via code only once and before the consumer starts
 The best place to do this is in the [management command](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Usage#run-the-consumer) you created to trigger the consumer.
 
 > [!CAUTION]
-> Scheduled job functions must not take any arguments or keyword arguments in their signature.
+> Scheduled job functions must not take any args or keyword args in their signature.
 
 ### Default Scheduled Jobs
 

@@ -1,6 +1,8 @@
 # djjp: django-async-job-pipelines
 
-## The wait for a simple job queue is over
+The wait for a simple job queue is over :boom:.
+
+## Features :muscle:
 
 - No extra dependencies: use your existing db or sqlite
 - Create background jobs (async or regular) from any number of processes
@@ -11,7 +13,7 @@
 - Monitor jobs via `Django` admin panel
 - Debug failed jobs using their error stacktrace
 
-## Coming soon
+## Coming soon :firecracker:
 
 - `pypi` package
 - `asyncio` based concurrency
