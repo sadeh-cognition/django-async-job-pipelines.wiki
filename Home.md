@@ -6,16 +6,18 @@
 - Create background jobs (async or regular) from any number of processes
 - Run multiple consumers as separate processes
 - Configure concurrent job runs (number of threads) for each consumer
-- Monitor jobs via Django admin panel
+- Scheduled jobs
+- Pipelines as chain of jobs
+- Monitor jobs via `Django` admin panel
 - Debug failed jobs using their error stacktrace
 
 ## Coming soon
 
+- `pypi` package
 - `asyncio` based concurrency
 - HTTP interface for the job queue
-- Scheduled jobs
-- Remove rich package dependency
-- Remove djclick package dependency
+- Remove `rich` package dependency
+- Remove `djclick` package dependency
 - Terminal UI for job monitoring
 
 > [!NOTE]

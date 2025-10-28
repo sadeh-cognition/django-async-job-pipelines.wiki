@@ -47,6 +47,9 @@ class Command(BaseCommand):
 > [!NOTE]
 > Make sure you import all job functions so they get registered.
 
+> [!CAUTION]
+> You only need to create this command once. It'll consume all jobs.
+
 Then, run the command you just created:
 
 ```bash
@@ -55,8 +58,8 @@ python manage.py run_consumer
 
 ## Pipelines or Chain of Jobs
 
-To create a series of jobs to be run in order use `Step`s.
-Each `step` can have one or more jobs:
+To create a series of jobs to be run in order sequentially use steps.
+Each `Step` can have one or more jobs.
 
 ```python
 from django_async_job_pipelines.steps import Step
@@ -98,6 +101,29 @@ j6 = step4.add_job(funcs)
 > [!TIP]
 > With this feature you never need to write concurrency management code anymore!
 > No more thread or `asycio` task management!
+
+## Scheduled Jobs
+
+This app comes with a scheduler out of the box. It runs every [`scheduler_interval`](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation#configure) seconds.
+
+It checks if there are any scheduled jobs which should run.
+
+### Creating Scheduled Jobs
+
+All scheduled jobs are defined via code only once and before the consumer starts.
+The best place to do this is in the [management command](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Usage#run-the-consumer) you created to trigger the consumer.
+
+> [!CAUTION]
+> Scheduled job functions must not take any arguments or keyword arguments in their signature.
+
+### Default Scheduled Jobs
+
+In order to keep the job queue healthy the following scheduled jobs run by default:
+
+- Old jobs removal
+- Resetting stuck jobs
+
+Learn more [here].
 
 ## Admin Page
 
@@ -150,4 +176,5 @@ By default, `django` uses `sqlite3` as db.
 When using this option keep in mind that `sqlite3` data is in one file.
 
 > [!CAUTION]
-> It's your responsibility to ensure this file is backed up and things like server restarts don't lead to loss of all data in that file.
+> It's your responsibility to ensure this file is backed up.
+> Removing a `sqlite3` db file leads to loss of all data in that file.
