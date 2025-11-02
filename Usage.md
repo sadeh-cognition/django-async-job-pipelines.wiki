@@ -168,7 +168,7 @@ Scheduled jobs are defined by their name. It must be unique just like `job` name
 
 #### How it Works
 
-When you start a consumer there's a thread running every [`scheduler_interval`](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation#configure) seconds which runs the jobs by their `interval`. For more info see the [deep dive]().
+When you start a consumer there's a thread running every [`scheduler_interval`](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation#configure) seconds which runs the jobs by their `interval`. For more info see the [deep dive](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Deep-Dive#consumer).
 
 > [!IMPORTANT]
 > Scheduled jobs are not blocked by jobs in the queue. They run when their time is up during the scheduler run.
@@ -177,10 +177,10 @@ When you start a consumer there's a thread running every [`scheduler_interval`](
 
 In order to keep the job queue healthy the following scheduled jobs run by default:
 
-- Old jobs removal
+- Removing stuck managers
 - Resetting stuck jobs
 
-Learn more [here](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Default-Background-Jobs#default-background-jobs).
+Learn more [here](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Default-Background-Jobs#default-scheduled-jobs).
 
 ## Admin Page
 

@@ -36,6 +36,7 @@ DJJP = {
     "concurrency_limit": 10,  # how many jobs to run concurrently per process
     "db_name": "default",  # name of database to use as job queue
     "scheduler_interval": 10,  # the interval in seconds for scheduler to run
+    "stuck_jobs_requeue_interval": 60,  # the interval in seconds for resetting stuck jobs
 }
 ```
 
