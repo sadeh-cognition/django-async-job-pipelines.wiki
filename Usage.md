@@ -11,7 +11,10 @@ def job1(a, b):
     function implementation
     """
 
-job1.run_later("a", b="b")  # Run job in background
+job1.run_later("a", b="b")  # Will be run by a worker process
+
+# Or
+await job1.run_later("a", b="b")  # Will be run by a worker process
 ```
 
 > [!WARNING]
@@ -20,10 +23,10 @@ job1.run_later("a", b="b")  # Run job in background
 > [!NOTE]
 > `job1.run_later` queues the job to be run in the background.
 
-Jobs functions are identified by their `name` which you pass to the `job` decorator.
+Job functions are identified by their `name` which you pass to the `job` decorator.
 `timeout` is in seconds and must be provided, too.
 
-You an change the implementation of the `job1` function even after you've pushed jobs to the queue.
+You can change the implementation of the `job1` function even after you've pushed jobs to the queue.
 Or, you can even move the job to another module.
 When the consumer runs it'll use the new implementation.
 
@@ -32,16 +35,14 @@ When the consumer runs it'll use the new implementation.
 
 ### Why timeout
 
-`timeout` is crucial in handling background jobs.
-What if a job gets stuck for some reason?
-A well-designed background job should take care of this issue.
+`timeout` is a crucial component of a background job so the job runner knows when a job is stuck for whatever reason.
 
-You are forced to think about how much time your job should reasonably take.
-If it doesn't finish by this time, a default scheduled job will put it back in the queue to be processed again.
+So, you have to think about how much time your job should reasonably take.
+If this job doesn't finish running by this time, a default scheduled job will put it back in the queue to be processed again.
 
 ## Run the Consumer
 
-Create a [new Django management command](https://docs.djangoproject.com/en/5.2/howto/custom-management-commands/#module-django.core.management). Load your jobs modules and call the `start_consumer` command. In the below example I'm creating a command called `run_consumer` in `run_consumer.py`:
+Create a [new Django management command](https://docs.djangoproject.com/en/5.2/howto/custom-management-commands/#module-django.core.management). Load your job modules and call the `start_consumer` command. In the below example I'm creating a command called `run_consumer` in `run_consumer.py`:
 
 ```python
 from django.core.management.base import BaseCommand
@@ -66,6 +67,13 @@ Then, run the command you just created:
 ```bash
 python manage.py run_consumer
 ```
+
+> [!TIP]
+> While you write your jobs, keep in mind that the job consumer process has a copy of your code in its memory.
+> Any changes you make to your code won't be reflected in the consumer process. You'll have to restart the consumer.
+
+> [!IMPORTANT]
+> You can stop the consumer process by pressing `ctrl` + `c` i.e. sending the processing the `SIGINT` signal.
 
 ## Pipelines or Chain of Jobs
 
@@ -109,6 +117,9 @@ j6 = step4.add_job(funcs)
 > [!NOTE]
 > `j1` runs first. Then `j2` runs. `j3`, `j4`, `j5` run concurrently. Finally, `j6` runs.
 
+> [!NOTE]
+> Jobs in each step run concurrently.
+
 > [!TIP]
 > With this feature you never need to write concurrency management code anymore!
 > No more thread or `asycio` task management!
@@ -124,8 +135,8 @@ It checks if there are any scheduled jobs which should run.
 All scheduled jobs are defined via code only once and before the consumer starts.
 The best place to do this is in the [management command](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Usage#run-the-consumer) you created to trigger the consumer.
 
-> [!CAUTION]
-> Scheduled job functions must not take any args or keyword args in their signature.
+> [!NOTE]
+> Scheduled job functions do not take any args or keyword args in their signature.
 
 To create scheduled jobs:
 
@@ -161,10 +172,10 @@ class Command(BaseCommand):
 
 The above code shows how to properly define your scheduled jobs.
 Any jobs previously defined which are not in this code will be removed.
-Scheduled jobs are defined by their name. It must be unique just like `job` names.
+Scheduled jobs are defined by their name. They must be unique like `job` names.
 
 > [!TIP]
-> You can change how often a scheduled job runs or what job it runs by keeping its name the same.
+> You can change how often a scheduled job runs or what job it runs by keeping its `name` the same and changing the `job` or `interval` parameters.
 
 #### How it Works
 
