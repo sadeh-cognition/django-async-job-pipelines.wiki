@@ -73,11 +73,11 @@ python manage.py run_consumer
 > Any changes you make to your code won't be reflected in the consumer process. You'll have to restart the consumer.
 
 > [!IMPORTANT]
-> You can stop the consumer process by pressing `ctrl` + `c` i.e. sending the processing the `SIGINT` signal.
+> You can stop the consumer process by pressing `ctrl` + `c` i.e. sending the `SIGINT` signal.
 
-## Pipelines or Chain of Jobs
+## Pipelines or Chains of Jobs Using Steps
 
-Use steps to create a series of jobs to be run in order sequentially.
+Use `step`s to create a series of jobs to be run in sequentially.
 Each `Step` can have one or more jobs.
 
 ```python
@@ -115,9 +115,14 @@ j6 = step4.add_job(funcs)
 ```
 
 > [!NOTE]
-> `j1` runs first. Then `j2` runs. `j3`, `j4`, `j5` run concurrently. Finally, `j6` runs.
+> Jobs will run sequentially in this order:
+>
+> - `j1`
+> - `j2`
+> - `j3`, `j4`, `j5` run concurrently
+> - `j6`
 
-> [!NOTE]
+> [!IMPORTANT]
 > Jobs in each step run concurrently.
 
 > [!TIP]
@@ -170,19 +175,19 @@ class Command(BaseCommand):
 > [!NOTE]
 > The `Every` object currently only supports `seconds`.
 
-The above code shows how to properly define your scheduled jobs.
-Any jobs previously defined which are not in this code will be removed.
-Scheduled jobs are defined by their name. They must be unique like `job` names.
+Any previously defined schedules jobs which are not in this code will be removed.
+
+Scheduled jobs are defined by their name which must be unique.
 
 > [!TIP]
 > You can change how often a scheduled job runs or what job it runs by keeping its `name` the same and changing the `job` or `interval` parameters.
 
 #### How it Works
 
-When you start a consumer there's a thread running every [`scheduler_interval`](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation#configure) seconds which runs the jobs by their `interval`. For more info see the [deep dive](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Deep-Dive#consumer).
+When you start a consumer there's a thread running every [`scheduler_interval`](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Installation#configure) seconds which runs scheduled jobs by their `interval`. For more info see the [deep dive](https://github.com/sadeh-congnition/django-async-job-pipelines/wiki/Deep-Dive#consumer).
 
 > [!IMPORTANT]
-> Scheduled jobs are not blocked by jobs in the queue. They run when their time is up during the scheduler run.
+> Scheduled jobs are not blocked by the regular jobs in the queue. They run at roughly `interval` you've defined.
 
 ### Default Scheduled Jobs
 
@@ -199,7 +204,7 @@ This app has `django` admin pages for monitoring jobs.
 For example, you can check why specific jobs failed.
 
 > [!TIP]
-> When a jobs fails its stacktrace gets saved to the job instance to improve debugging experience.
+> When a jobs fails its stacktrace gets saved to the job instance in db to improve debugging experience.
 
 ## Advanced Topics
 
@@ -213,17 +218,17 @@ For example, you can check why specific jobs failed.
 > - If the majority of your jobs are `async` then use the `asyncio` concurrency type. (coming soon!)
 > - Otherwise use the 'threads' concurrency type.
 >
-> For advanced users, note the following scenarios can occur:
+> The following cases are supported:
 >
-> - Concurrency type is `asyncio` but the job is a regular Python function
-> - Concurrency type is `threads` but the job is an `async` function
+> - Concurrency type `asyncio` and jobs as regular Python functions
+> - Concurrency type `threads` and jobs as `async` functions
 >
-> In such cases, `sync_to_async` and `async_to_sync` functions of the `asgi` package are used to resolve the mismatch by changing the flavor of the function.
+> And we use `sync_to_async` and `async_to_sync` functions of the `asgi` package to resolve the mismatch by changing the flavor of the function.
 > If you're using `async` jobs to improve performance you want to pay attention to such mismatches.
 
 ### Using a Custom Database
 
-If the load on this db is too high and you want to offload the job queue traffic to another database you can use a custom database as the job queue.
+If the load on your main db is too high and you want to offload the job queue traffic to another database you can use a custom database as the job queue.
 
 > [!NOTE]
 > Please read the `django` multiple databases [support docs](https://docs.djangoproject.com/en/5.2/topics/db/multi-db/) in case you're not familiar with this topic.
@@ -232,7 +237,7 @@ If the load on this db is too high and you want to offload the job queue traffic
 > If you change the database:
 >
 > - There may be some jobs in the old db which are not processed yet.
-> - You'd need to run job queue's migrations for the new db.
+> - You'd need to run this package's migrations on the new db.
 >
 > ```bash
 > python manage.py migrate --database=<NEW_DB_NAME>
